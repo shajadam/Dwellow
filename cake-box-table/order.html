@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order | Cake Box Konnakkad</title>
+<meta name="description" content="Write on your cake, choose a flavour and the number of people, and send your order to Cake Box on Instagram.">
+<meta name="theme-color" content="#e9e6df">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(sessionStorage.getItem('table-sheet')){sessionStorage.removeItem('table-sheet');document.documentElement.classList.add('arrive')}}catch{}</script>
+</head>
+<body class="order">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="index.html" aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"><span>Cake Box Konnakkad</span></a><nav aria-label="Main"><a href="cakes.html">Cakes</a><a href="gifts.html">Gifts</a><a href="order.html" aria-current=page>Order</a></nav></header>
+<main id="main">
+
+<section class="make"><div class="stand"><div class="cake" data-cake="cream" data-geo="0.476,0.4765,0.47" data-slice="135,38"><i class="sh"></i><div class="turn"><img src="img/cream.webp" alt="Your cake from above with your message piped on top" width="1200" height="1200"></div><svg class="icing" viewBox="0 0 1000 1000" aria-hidden="true"><defs><filter id="pipe" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-color="#4d3038" flood-opacity=".5"/></filter></defs><g filter="url(#pipe)"></g></svg></div>
+<div class="tagged" aria-hidden="true"><div class="prop"><img src="img/gift-b.webp" alt="" width="1000" height="1000"></div><p class="card"></p></div></div>
+<form id="order" autocomplete="off">
+  <h1>Write on your cake</h1>
+  <label for="msg" id="msgL">Message on the cake</label><input id="msg" maxlength="32" value="Happy Birthday Amma">
+  <fieldset class="only"><legend>Icing colour</legend><div class="chips" id="ice"></div></fieldset>
+  <fieldset><legend>What would you like?</legend><div class="chips" id="kind"></div></fieldset>
+  <div class="two only"><div><label for="flavour">Flavour</label><select id="flavour"><option>Red velvet</option><option>Chocolate</option><option>Vanilla</option><option>Plum cake</option><option>My own idea</option><option>Not sure yet</option></select></div>
+  <div><label id="howmany">For how many?</label><div class="count" role="group" aria-labelledby="howmany"><button type="button" data-step="-1" aria-label="One fewer">−</button><output aria-live="polite">8 people</output><button type="button" data-step="1" aria-label="One more">+</button></div></div></div>
+  <label for="date">Needed on</label><input id="date" type="date">
+  <label for="note">Anything else</label><textarea id="note" rows="2" placeholder="Theme, colours, delivery place"></textarea>
+  <p id="preview" aria-live="polite"></p>
+  <a class="btn" id="send" href="https://ig.me/m/cake_box_by_shajna" target="_blank" rel="noopener">Copy and open Instagram</a>
+  <p id="sent" class="hint" role="status">We copy your order. Paste it into the chat and send.</p>
+</form></section>
+<section class="then"><h2>What happens next</h2><ol><li><b>You paste and send</b>Your order is already copied, so just paste it into the Instagram chat.</li><li><b>We talk it through</b>Size, design, price and date, all settled in the chat.</li><li><b>We start baking</b>Once it’s agreed, it goes into the kitchen.</li></ol></section>
+</main>
+<footer>
+  <img src="img/logo.webp" alt="" width="271" height="314" loading="lazy">
+  <p>Homemade cakes and gifts, Konnakkad<br><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">@cake_box_by_shajna on Instagram</a></p>
+  <p class="c"><a href="credits.html">Photo credits</a></p>
+</footer>
+<div class="sheet" aria-hidden="true"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
