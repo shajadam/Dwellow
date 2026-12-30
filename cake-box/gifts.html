@@ -6,35 +6,35 @@
 <title>Gifts | Cake Box Konnakkad</title>
 <meta name="claude:search" content="Gifts page of the Cake Box Konnakkad site. Scrolling ties a ribbon round a box, then steps through real gifts the shop has made: chocolate bouquets, hampers, surprise boxes, hobby baskets and return gifts.">
 <meta name="description" content="Chocolate bouquets, rose bouquets, photo hampers, surprise birthday boxes and return gifts made by hand in Konnakkad.">
-<meta name="theme-color" content="#14305e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/logo.png">
-<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>/* the icing that covered the last page runs off this one */
-try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeItem('cakebox-drip');document.documentElement.classList.add('arrive');document.documentElement.style.setProperty('--curtain',c)}}catch{}</script>
+<script>/* the page fades up out of chocolate */
+try{if(sessionStorage.getItem('cakebox-fade')){sessionStorage.removeItem('cakebox-fade');document.documentElement.classList.add('arrive')}}catch{}</script>
 </head>
 <body class="p-gifts">
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt="" width="271" height="314"></div>
+<div class="curtain" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="index.html" data-c="#14305e" aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"></a>
+  <a class="brand" href="index.html" data-c aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"><span>Cake Box</span></a>
   <nav aria-label="Main">
-    <a href="index.html" data-c="#14305e">Home</a>
-    <a href="cakes.html" data-c="#bf1230">Cakes</a>
-    <a href="gifts.html" data-c="#f8c02c" aria-current="page">Gifts</a>
-    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="index.html" data-c>Home</a>
+    <a href="cakes.html" data-c>Cakes</a>
+    <a href="gifts.html" data-c aria-current="page">Gifts</a>
+    <a href="kitchen.html" data-c>Kitchen</a>
   </nav>
-  <a class="btn small" href="order.html" data-c="#14305e">Order</a>
-  <button class="btn small menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="order.html" data-c>Order</a>
+  <button class="btn menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="sheet" id="menu" hidden>
   <nav aria-label="Menu">
-    <a href="index.html" data-c="#14305e">Home</a>
-    <a href="cakes.html" data-c="#bf1230">Cakes</a>
-    <a href="gifts.html" data-c="#f8c02c" aria-current="page">Gifts</a>
-    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
-    <a href="order.html" data-c="#14305e">Order</a>
+    <a href="index.html" data-c>Home</a>
+    <a href="cakes.html" data-c>Cakes</a>
+    <a href="gifts.html" data-c aria-current="page">Gifts</a>
+    <a href="kitchen.html" data-c>Kitchen</a>
+    <a href="order.html" data-c>Order</a>
   </nav>
 </div>
 
@@ -45,7 +45,7 @@ try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeIt
     <div class="gift">
       <h1>Something to unwrap</h1>
       <p>Chosen for one person, packed and tied by hand.</p>
-      <a class="btn navy" href="order.html" data-c="#14305e" data-kind="Gift hamper">Start a gift</a>
+      <a class="btn" href="order.html" data-c data-kind="Gift hamper">Start a gift</a>
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@ try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeIt
       <div class="shot" data-i="3"><img src="img/live-engaged.webp" alt="Engagement hampers" loading="lazy"><video src="video/live-engaged.mp4" muted loop playsinline preload="none"></video></div>
       <div class="shot" data-i="4"><img src="img/live-basket.webp" alt="Hobby baskets" loading="lazy"><video src="video/live-basket.mp4" muted loop playsinline preload="none"></video></div>
       <div class="shot" data-i="5"><img src="img/own-return.webp" alt="Return gifts" loading="lazy"></div>
-      <span class="badge"><i></i>Live</span></div></div>
+      </div></div>
   <div class="list"><h2>Gifts we’ve made</h2>
     <ul>
       <li><h3>Chocolate bouquets</h3><p>Chocolate bars standing where the flowers would be, wrapped in bright paper and tied with a bow.</p></li>
@@ -71,10 +71,9 @@ try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeIt
   </div>
 </section>
 
-<section class="pair">
-  <h2>Cake and gift, one order</h2>
-  <p>Ask for both in the same message and we’ll plan them together.</p>
-  <a class="btn navy" href="order.html" data-c="#14305e">Order together</a>
+<section class="split dark">
+  <img src="img/whole.webp" alt="Chocolate cake with a slice cut out" loading="lazy">
+  <div><h2>Better with cake</h2><p>Ask for both in the same message and we’ll plan them together.</p><a class="btn" href="order.html" data-c data-kind="Cake and gift">Order cake and gift</a></div>
 </section>
 </main>
 
@@ -85,13 +84,13 @@ try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeIt
     <p><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">@cake_box_by_shajna on Instagram</a></p>
   </div>
   <nav aria-label="Footer">
-    <a href="index.html" data-c="#14305e">Home</a>
-    <a href="cakes.html" data-c="#bf1230">Cakes</a>
-    <a href="gifts.html" data-c="#f8c02c" aria-current="page">Gifts</a>
-    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
-    <a href="order.html" data-c="#14305e">Order</a>
+    <a href="index.html" data-c>Home</a>
+    <a href="cakes.html" data-c>Cakes</a>
+    <a href="gifts.html" data-c aria-current="page">Gifts</a>
+    <a href="kitchen.html" data-c>Kitchen</a>
+    <a href="order.html" data-c>Order</a>
   </nav>
-  <p class="credit">Clips marked Live are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
+  <p class="credit">The kitchen clips, gifts and plum cake are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
 </footer>
 <script src="js/main.js"></script>
 </body>

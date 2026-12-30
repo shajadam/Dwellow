@@ -16,19 +16,19 @@ const draft = {
 $$('[data-pick]').forEach(a => a.addEventListener('click', () => draft.save({ f: a.dataset.pick, k: a.dataset.kind || 'Birthday cake' })));
 $$('[data-kind]:not([data-pick]):not(.live)').forEach(a => a.addEventListener('click', () => draft.save({ k: a.dataset.kind })));
 
-/* ---------- Icing runs down the screen between pages ---------- */
-const go = (href, colour = '#14305e') => {
+/* ---------- Pages fade through chocolate ---------- */
+const go = href => {
   if (still) return void (location.href = href);
-  root.classList.remove('arrive'); root.style.setProperty('--curtain', colour); root.classList.add('leave');
-  try { sessionStorage.setItem('cakebox-drip', colour); } catch { /* the next page just opens */ }
-  setTimeout(() => { location.href = href; }, 540);
+  root.classList.remove('arrive'); root.classList.add('leave');
+  try { sessionStorage.setItem('cakebox-fade', 1); } catch { /* the next page just opens */ }
+  setTimeout(() => { location.href = href; }, 280);
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-c]');
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   if (a.pathname === location.pathname) { menu(false); return scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); }
-  go(a.href, a.dataset.c);
+  go(a.href);
 });
 /* Coming back with the browser's Back button must never show a covered page */
 addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leave', 'arrive'); });
@@ -52,7 +52,7 @@ addEventListener('scroll', () => {
 /* ---------- Scroll films: a sequence of photos drawn to a canvas ---------- */
 class Film {
   constructor(el) {
-    this.el = el; this.n = +el.dataset.frames; this.focus = +el.dataset.focus;
+    this.el = el; this.n = +el.dataset.frames; this.focus = +(innerWidth <= 820 && el.dataset.focusSmall || el.dataset.focus);
     this.canvas = $('canvas', el); this.ctx = this.canvas.getContext('2d');
     this.frames = []; this.drawn = -1; this.size();
   }
@@ -98,58 +98,27 @@ const film = (sel, run, rest) => {
   f.load().then(() => still && run(f, rest, el.style));
 };
 
-/* The pour starts by itself, then scrolling takes over from there */
+/* The fork starts by itself, then scrolling takes over from there */
 let opened = 0; const born = performance.now();
-film('.pour', (f, t, s) => {
-  opened = still ? .3 : Math.max(opened, ease(ramp(performance.now() - born, 700, 3000)) * .3);
-  f.draw(opened + (1 - opened) * ramp(t, 0, .9));
-  const a = 1 - ramp(t, .06, .22), b = ramp(t, .74, .86);
-  s.setProperty('--a', a); s.setProperty('--b', b); s.setProperty('--scrim', Math.max(a, b));
+film('.bite', (f, t, s) => {
+  opened = still ? .3 : Math.max(opened, ease(ramp(performance.now() - born, 500, 2600)) * .3);
+  f.draw(opened + (1 - opened) * ramp(t, .04, .8));
+  s.setProperty('--a', 1 - ramp(t, .12, .3)); s.setProperty('--b', ramp(t, .34, .42) * (1 - ramp(t, .56, .62)));
 }, 0);
-film('.ribbon', (f, t) => f.draw(ramp(t, .02, .94)), 1);
-film('.piping', (f, t) => f.draw(ramp(t, 0, .96)), 0);
-
-/* The box turns to face you, the lid lifts, then the cake comes up */
-scene('.unbox', (t, s) => {
-  s.setProperty('--o', ease(ramp(t, .06, .5)).toFixed(4));
-  s.setProperty('--r', ease(ramp(t, .38, .86)).toFixed(4));
+/* The lid comes off, we lean in, and look down at the cake */
+film('.unbox', (f, t, s) => {
+  f.draw(ramp(t, .03, .46));
+  s.setProperty('--a', 1 - ramp(t, .3, .42)); s.setProperty('--z', ease(ramp(t, .36, .64)).toFixed(4));
+  s.setProperty('--i', ramp(t, .5, .57).toFixed(4)); s.setProperty('--l', ease(ramp(t, .54, .86)).toFixed(4));
 }, 1);
+film('.ribbon', (f, t) => f.draw(ramp(t, .02, .94)), 1);
+film('.cream', (f, t) => f.draw(ramp(t, 0, .96)), 0);
 
 const track = $('.track');
 scene('.reel', (t, s) => s.setProperty('--x', `${(-t * (track.scrollWidth - innerWidth)).toFixed(1)}px`), 0);
 
-/* ---------- Flavour flood ---------- */
-/* Each flavour rests for a while, then the next one drips over it */
-const STOPS = [0.05, 0.36, 0.67, 0.96];
-const WIPES = [[0, 0], [0.13, 0.31], [0.44, 0.62], [0.75, 0.92]];
-const flood = $('.flood');
-if (flood) {
-  const panes = $$('.pane'), dots = $('.dots');
-  panes.forEach((p, i) => {
-    const hold = document.createElement('div'); hold.className = 'hold';
-    const inner = $('.inner', p); hold.append(...inner.childNodes); inner.append(hold);
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', p.dataset.flavour);
-    b.style.setProperty('--c', getComputedStyle(p).getPropertyValue('--c'));
-    b.onclick = () => scrollTo({ top: flood.offsetTop + (flood.offsetHeight - innerHeight) * STOPS[i], behavior: still ? 'auto' : 'smooth' });
-    dots.append(b);
-  });
-  if (!still) scene('.flood', t => {
-    let current = 0;
-    panes.forEach((p, i) => {
-      const wipe = i ? ease(ramp(t, ...WIPES[i])) : 1;
-      p.style.setProperty('--in', wipe.toFixed(4));
-      p.style.setProperty('--p', ramp(t, WIPES[i][0], i < 3 ? WIPES[i + 1][1] : 1).toFixed(4));
-      const covered = i < 3 && ramp(t, ...WIPES[i + 1]) === 1;
-      p.style.visibility = wipe === 0 || covered ? 'hidden' : 'visible';
-      if (wipe > .5) current = i;
-    });
-    $$('button', dots).forEach((b, i) => b.setAttribute('aria-current', i === current));
-  });
-}
-
 /* ---------- One loop drives everything ---------- */
-const cards = $$('.occ'), doors = $$('.door');
+const cards = $$('.taste');
 let last = performance.now();
 const tick = now => {
   const k = 1 - Math.exp(-(now - last) / 95); last = now;
@@ -160,12 +129,11 @@ const tick = now => {
     s.at = s.at === null || Math.abs(to - s.at) < .0004 ? to : s.at + (to - s.at) * k;
     s.run(s.at, s.el.style);
   }
-  /* A cake card shrinks back as the next tier slides over it */
+  /* A photo drifts back as the next one slides over it */
   cards.forEach((c, i) => {
-    if (!cards[i + 1]) return;
-    c.style.setProperty('--k', (1 - ramp(cards[i + 1].getBoundingClientRect().top, innerHeight * .08, innerHeight)).toFixed(3));
+    const next = cards[i + 1] || $('.after-stack');
+    c.style.setProperty('--k', (1 - ramp(next.getBoundingClientRect().top, 0, innerHeight)).toFixed(3));
   });
-  doors.forEach(d => { const r = d.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) d.style.setProperty('--shift', `${(r.top / innerHeight * 5).toFixed(2)}%`); });
   requestAnimationFrame(tick);
 };
 if (still) scenes.forEach(s => s.run(s.rest, s.el.style)); else requestAnimationFrame(tick);
@@ -187,7 +155,6 @@ if (shots.length) {
   const show = n => {
     rows.forEach((r, i) => r.classList.toggle('on', i === n));
     shots.forEach((s, i) => { s.classList.toggle('past', i <= n); if (!still) play(s, i === n); });
-    $('.shots .badge').hidden = !$('video', shots[n]);
   };
   const reading = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(rows.indexOf(e.target)); }),
     { rootMargin: innerWidth > 820 ? '-49% 0px -50%' : '-70% 0px -29%' });
@@ -222,16 +189,15 @@ if (viewer) {
   }; });
 }
 
-/* ---------- Candles ---------- */
-const candle = $('.wish video');
-if (candle) {
-  const lit = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting || still) return candle.pause();
-    if (!candle.src) candle.src = candle.dataset.src;
-    candle.play().catch(() => {});
-  }, { rootMargin: '30% 0px' });
-  lit.observe(candle);
-}
+/* ---------- Background loops start when they come into view ---------- */
+$$('video[data-src]').forEach(v => {
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || still) return v.pause();
+    if (!v.src) v.src = v.dataset.src;
+    v.play().catch(() => {});
+  }, { rootMargin: '40% 0px' });
+  seen.observe(v);
+});
 
 /* ---------- Home: the first words of an order ---------- */
 $('#startForm')?.addEventListener('submit', e => {
@@ -243,7 +209,7 @@ $('#startForm')?.addEventListener('submit', e => {
 const form = $('#orderForm');
 if (form) {
   const KINDS = ['Birthday cake', 'Wedding or engagement', 'Christmas cake', 'Gift hamper', 'Cake and gift', 'Just because'];
-  const ICING = [['Red', '#b3102d'], ['Navy', '#14305e'], ['Pink', '#d9527c'], ['Chocolate', '#4a2412']];
+  const ICING = [['Red', '#b3102d'], ['Gold', '#b07a1e'], ['Pink', '#d9527c'], ['Chocolate', '#4a2412']];
   const radios = (name, list, extra = () => '') => list.map((k, i) => `<label><input type="radio" name="${name}" id="${name}${i}" value="${k}"${i ? '' : ' checked'}><span>${extra(i)}${k}</span></label>`).join('');
   $('#kinds').innerHTML = radios('kind', KINDS);
   $('#icings').innerHTML = radios('icing', ICING.map(x => x[0]), i => `<i style="--i:${ICING[i][1]}"></i>`);

@@ -6,35 +6,35 @@
 <title>Order | Cake Box Konnakkad</title>
 <meta name="claude:search" content="Order page of the Cake Box Konnakkad site. Type a message and see it piped on a cake or written on a gift tag, pick an icing colour, flavour and date, then copy the order into an Instagram chat.">
 <meta name="description" content="Write the message for your cake or gift tag, see it straight away and send the order to Cake Box on Instagram.">
-<meta name="theme-color" content="#14305e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/logo.png">
-<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>/* the icing that covered the last page runs off this one */
-try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeItem('cakebox-drip');document.documentElement.classList.add('arrive');document.documentElement.style.setProperty('--curtain',c)}}catch{}</script>
+<script>/* the page fades up out of chocolate */
+try{if(sessionStorage.getItem('cakebox-fade')){sessionStorage.removeItem('cakebox-fade');document.documentElement.classList.add('arrive')}}catch{}</script>
 </head>
 <body class="p-order">
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt="" width="271" height="314"></div>
+<div class="curtain" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="index.html" data-c="#14305e" aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"></a>
+  <a class="brand" href="index.html" data-c aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"><span>Cake Box</span></a>
   <nav aria-label="Main">
-    <a href="index.html" data-c="#14305e">Home</a>
-    <a href="cakes.html" data-c="#bf1230">Cakes</a>
-    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
-    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="index.html" data-c>Home</a>
+    <a href="cakes.html" data-c>Cakes</a>
+    <a href="gifts.html" data-c>Gifts</a>
+    <a href="kitchen.html" data-c>Kitchen</a>
   </nav>
-  <a class="btn small" href="order.html" data-c="#14305e" aria-current="page">Order</a>
-  <button class="btn small menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="btn" href="order.html" data-c aria-current="page">Order</a>
+  <button class="btn menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="sheet" id="menu" hidden>
   <nav aria-label="Menu">
-    <a href="index.html" data-c="#14305e">Home</a>
-    <a href="cakes.html" data-c="#bf1230">Cakes</a>
-    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
-    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
-    <a href="order.html" data-c="#14305e" aria-current="page">Order</a>
+    <a href="index.html" data-c>Home</a>
+    <a href="cakes.html" data-c>Cakes</a>
+    <a href="gifts.html" data-c>Gifts</a>
+    <a href="kitchen.html" data-c>Kitchen</a>
+    <a href="order.html" data-c aria-current="page">Order</a>
   </nav>
 </div>
 
@@ -75,7 +75,7 @@ try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeIt
     <textarea id="note" rows="2" placeholder="Size, theme, colours, delivery place"></textarea>
     <div class="send">
       <p id="preview" aria-live="polite"></p>
-      <a class="btn yellow" id="send" href="https://ig.me/m/cake_box_by_shajna" target="_blank" rel="noopener">Copy and open Instagram</a>
+      <a class="btn" id="send" href="https://ig.me/m/cake_box_by_shajna" target="_blank" rel="noopener">Copy and open Instagram</a>
       <p id="sent" class="hint" role="status">We copy your order. Paste it into the chat and send.</p>
     </div>
   </form>
@@ -93,13 +93,13 @@ try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeIt
     <p><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">@cake_box_by_shajna on Instagram</a></p>
   </div>
   <nav aria-label="Footer">
-    <a href="index.html" data-c="#14305e">Home</a>
-    <a href="cakes.html" data-c="#bf1230">Cakes</a>
-    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
-    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
-    <a href="order.html" data-c="#14305e" aria-current="page">Order</a>
+    <a href="index.html" data-c>Home</a>
+    <a href="cakes.html" data-c>Cakes</a>
+    <a href="gifts.html" data-c>Gifts</a>
+    <a href="kitchen.html" data-c>Kitchen</a>
+    <a href="order.html" data-c aria-current="page">Order</a>
   </nav>
-  <p class="credit">Clips marked Live are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
+  <p class="credit">The kitchen clips, gifts and plum cake are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
 </footer>
 <script src="js/main.js"></script>
 </body>
