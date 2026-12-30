@@ -4,29 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cake Box Konnakkad</title>
-<meta name="claude:search" content="Website for Cake Box Konnakkad, a home bakery making cakes and gift hampers. Scrolling pours chocolate over a cake, floods the screen with each flavour, ties a gift ribbon and plays short clips from the kitchen. Visitors type a message onto a cake and send the order on Instagram. Bold navy, red and yellow bakery landing page.">
+<meta name="claude:search" content="Website for Cake Box Konnakkad, a home bakery making cakes and gifts. Five pages: home, cakes, gifts, kitchen and order. Scrolling pours chocolate over a cake and opens a 3D cake box; icing drips between pages. Bold navy, red and yellow bakery site.">
 <meta name="description" content="Homemade cakes, gift hampers and surprise boxes from Cake Box, Konnakkad. Write on your cake and order on Instagram.">
 <meta name="theme-color" content="#14305e">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>/* the icing that covered the last page runs off this one */
+try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeItem('cakebox-drip');document.documentElement.classList.add('arrive');document.documentElement.style.setProperty('--curtain',c)}}catch{}</script>
 </head>
-<body>
-<a class="skip" href="#order">Skip to ordering</a>
+<body class="p-index">
+<a class="skip" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt="" width="271" height="314"></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Cake Box Konnakkad, back to top"><img src="img/logo.webp" alt="" width="271" height="314"></a>
+  <a class="brand" href="index.html" data-c="#14305e" aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"></a>
   <nav aria-label="Main">
-    <a href="#flavours">Flavours</a>
-    <a href="#kitchen">Kitchen</a>
-    <a href="#gifts">Gifts</a>
+    <a href="index.html" data-c="#14305e" aria-current="page">Home</a>
+    <a href="cakes.html" data-c="#bf1230">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
   </nav>
-  <a class="btn small" href="#order">Order a cake</a>
+  <a class="btn small" href="order.html" data-c="#14305e">Order</a>
+  <button class="btn small menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
+<div class="sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="index.html" data-c="#14305e" aria-current="page">Home</a>
+    <a href="cakes.html" data-c="#bf1230">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="order.html" data-c="#14305e">Order</a>
+  </nav>
+</div>
 
-<main id="top">
-
-<!-- 1. Scroll pours the chocolate -->
+<main id="main">
+<!-- Scroll pours the chocolate -->
 <section class="film pour" data-film="pour" data-frames="100" data-focus="0.56" aria-label="Chocolate being poured over a cake">
   <div class="stage">
     <canvas aria-hidden="true"></canvas>
@@ -41,113 +54,54 @@
   </div>
 </section>
 
-<!-- 2. Each flavour drips down over the one before -->
-<section class="flood" id="flavours" aria-label="Flavours">
+<!-- Scroll opens the box -->
+<section class="unbox" aria-label="A cake box opening">
   <div class="stage">
-    <article class="pane velvet" data-flavour="Red velvet">
-      <div class="inner">
-        <h2 class="word">Velvet</h2>
-        <div class="cake"><img src="img/velvet.webp" alt="Red velvet sponge layered with cream" width="1090" height="684"></div>
-        <div class="say"><p>Red velvet sponge with a thick layer of cream through the middle.</p><a class="btn" href="#order" data-pick="Red velvet">Order red velvet</a></div>
-      </div>
-    </article>
-    <article class="pane cocoa" data-flavour="Chocolate">
-      <div class="inner">
-        <h2 class="word">Cocoa</h2>
-        <div class="cake"><img src="img/cocoa.webp" alt="Chocolate cake with a glossy drip on a pink stand" width="1000" height="1371"><img class="slice" src="img/cocoa-slice.webp" alt="" width="1000" height="1371"></div>
-        <div class="say"><p>Dark chocolate sponge, glossy on the outside and soft all the way in.</p><a class="btn" href="#order" data-pick="Chocolate">Order chocolate</a></div>
-      </div>
-    </article>
-    <article class="pane berry" data-flavour="Vanilla">
-      <div class="inner">
-        <h2 class="word">Vanilla</h2>
-        <div class="cake"><img src="img/berry.webp" alt="White cream cake crowned with strawberries and flowers" width="1000" height="1270"></div>
-        <div class="say"><p>Light vanilla sponge under smooth white cream, ready to be dressed up.</p><a class="btn" href="#order" data-pick="Vanilla">Order vanilla</a></div>
-      </div>
-    </article>
-    <article class="pane yours" data-flavour="Your own idea">
-      <div class="inner">
-        <h2 class="word">Yours</h2>
-        <div class="cake"><img src="img/yours.webp" alt="Tall piped cream cake with sprinkles" width="1000" height="1033"></div>
-        <div class="say"><p>Footballs, butterflies, a bride-to-be. Send a picture and we’ll talk it through.</p><a class="btn" href="#order" data-pick="My own idea">Order your own idea</a></div>
-      </div>
-    </article>
-    <div class="dots" role="group" aria-label="Jump to a flavour"></div>
+    <h2 class="behind"><span>Open</span> <span>the box</span></h2>
+    <div class="scene" aria-hidden="true"><div class="box">
+      <div class="f back"></div><div class="f left"></div><div class="f right"></div><div class="f floor"></div>
+      <div class="rise"><img src="img/yours.webp" alt="" width="1000" height="1033"></div>
+      <div class="f front"><img src="img/logo.webp" alt="" width="271" height="314"></div>
+      <div class="lid"><div class="lip"></div></div>
+    </div></div>
+    <div class="after"><p>Your flavour, your colours, your words on the side.</p><a class="btn navy" href="cakes.html" data-c="#bf1230">Choose a cake</a></div>
   </div>
 </section>
 
-<!-- 3. The baker's own clips, playing like live photos -->
-<section class="kitchen" id="kitchen">
-  <div class="lead">
-    <h2>Straight from the kitchen</h2>
-    <p>These are Cake Box’s own cakes and hampers, filmed on the worktop. Each photo comes alive as you reach it.</p>
-  </div>
-  <div class="wall"></div>
-  <p class="more"><a class="btn navy" href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">See more on Instagram</a></p>
+<!-- Two doors -->
+<section class="doors" aria-label="What we make">
+  <a class="door" href="cakes.html" data-c="#bf1230"><img src="img/door-cakes.webp" alt="White cream cake crowned with strawberries and flowers" loading="lazy" width="1400" height="2100"><span><b>Cakes</b>Birthdays, weddings, Christmas and no reason at all</span></a>
+  <a class="door" href="gifts.html" data-c="#f8c02c"><img src="img/door-gifts.webp" alt="Bouquet of red roses in brown paper" loading="lazy" width="1400" height="2100"><span><b>Gifts</b>Hampers, bouquets, surprise boxes and return gifts</span></a>
 </section>
 
-<!-- 4. Scroll ties the ribbon -->
-<section class="film ribbon" id="gifts" data-film="ribbon" data-frames="63" data-focus="0.27" aria-label="A ribbon being tied around a gift">
+<!-- The baker's own clips travel sideways as you scroll -->
+<section class="reel">
   <div class="stage">
-    <canvas aria-hidden="true"></canvas>
-    <div class="gift">
-      <h2>And something to unwrap</h2>
-      <ul>
-        <li>Chocolate hampers</li>
-        <li>Rose bouquets</li>
-        <li>Photo frames</li>
-        <li>Surprise birthday boxes</li>
-      </ul>
-      <a class="btn navy" href="#order" data-kind="Gift hamper">Ask about a hamper</a>
+    <div class="lead"><h2>Straight from the kitchen</h2><a class="btn navy" href="kitchen.html" data-c="#f4a9bc">See the whole kitchen</a></div>
+    <div class="track">
+      <figure class="live" data-kind="Cakes"><div class="frame" style="aspect-ratio:600 / 796"><img src="img/live-piping.webp" alt="Piping a birthday message" loading="lazy"><video src="video/live-piping.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Piping a birthday message</figcaption></figure>
+      <figure class="live" data-kind="Gifts"><div class="frame" style="aspect-ratio:600 / 1062"><img src="img/live-bouquet.webp" alt="Chocolate bar bouquet" loading="lazy"><video src="video/live-bouquet.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Chocolate bar bouquet</figcaption></figure>
+      <figure class="live" data-kind="Cakes"><div class="frame" style="aspect-ratio:560 / 992"><img src="img/live-bride.webp" alt="Bride-to-be red velvet" loading="lazy"><video src="video/live-bride.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Bride-to-be red velvet</figcaption></figure>
+      <figure class="live" data-kind="Gifts"><div class="frame" style="aspect-ratio:600 / 772"><img src="img/live-box.webp" alt="Packing a surprise box" loading="lazy"><video src="video/live-box.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Packing a surprise box</figcaption></figure>
+      <figure class="live" data-kind="Cakes"><div class="frame" style="aspect-ratio:600 / 634"><img src="img/live-birthday.webp" alt="Birthday cake with cream flowers" loading="lazy"><video src="video/live-birthday.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Birthday cake with cream flowers</figcaption></figure>
+      <figure class="live" data-kind="Gifts"><div class="frame" style="aspect-ratio:560 / 992"><img src="img/live-engaged.webp" alt="Just engaged hamper" loading="lazy"><video src="video/live-engaged.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Just engaged hamper</figcaption></figure>
+      <figure class="live" data-kind="Cakes"><div class="frame" style="aspect-ratio:560 / 988"><img src="img/live-sponges.webp" alt="Sponges on the rack" loading="lazy"><video src="video/live-sponges.mp4" muted loop playsinline preload="none"></video><span class="badge"><i></i>Live</span></div><figcaption>Sponges on the rack</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- 5. Write on the cake -->
-<section class="order" id="order">
-  <div class="plate">
-    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="cakeTitle">
-      <title id="cakeTitle">A white cake with your message piped on the side</title>
-      <defs>
-        <path id="l1" d="M0 0"/><path id="l2" d="M0 0"/>
-        <filter id="ice" x="-5%" y="-20%" width="110%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#5a0d1c" flood-opacity=".35"/></filter>
-      </defs>
-      <image href="img/blank-cake.webp" x="-187" y="0" width="1778" height="1000" preserveAspectRatio="xMidYMid slice"/>
-      <g class="icing" filter="url(#ice)">
-        <text><textPath href="#l1" startOffset="50%"></textPath></text>
-        <text><textPath href="#l2" startOffset="50%"></textPath></text>
-      </g>
-    </svg>
-  </div>
-  <form id="orderForm" autocomplete="off">
-    <h2>Write on your cake</h2>
-    <label for="msg">Message on the cake</label>
-    <input id="msg" name="msg" maxlength="28" value="Happy Birthday Amma">
-    <fieldset>
-      <legend>What would you like?</legend>
-      <div class="chips" id="kinds"></div>
-    </fieldset>
-    <div class="two">
-      <div><label for="flavour">Flavour</label>
-        <select id="flavour"><option>Red velvet</option><option>Chocolate</option><option>Vanilla</option><option>Plum cake</option><option>My own idea</option><option>Not sure yet</option></select></div>
-      <div><label for="date">Needed on</label><input id="date" type="date"></div>
-    </div>
-    <label for="note">Anything else</label>
-    <textarea id="note" rows="2" placeholder="Size, theme, colours, delivery place"></textarea>
-    <div class="send">
-      <p id="preview" aria-live="polite"></p>
-      <a class="btn red" id="send" href="https://ig.me/m/cake_box_by_shajna" target="_blank" rel="noopener">Copy and open Instagram</a>
-      <p id="sent" class="hint" role="status">We copy your order. Paste it into the chat and send.</p>
-    </div>
+<!-- First words of the order -->
+<section class="say-it">
+  <form id="startForm" autocomplete="off">
+    <h2><label for="start">What should your cake say?</label></h2>
+    <div class="line"><input id="start" maxlength="28" placeholder="Happy Birthday Amma"><button class="btn red">See it on a cake</button></div>
   </form>
 </section>
-
-<!-- 6. Candles -->
 <section class="wish">
   <video muted loop playsinline preload="none" poster="img/candles.webp" data-src="video/candles.mp4" aria-hidden="true" tabindex="-1"></video>
   <div>
     <h2>Now make a wish</h2>
-    <a class="btn yellow" href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">Follow @cake_box_by_shajna</a>
+    <a class="btn yellow" href="order.html" data-c="#14305e">Start your order</a>
   </div>
 </section>
 </main>
@@ -156,20 +110,16 @@
   <img src="img/logo.webp" alt="Cake Box Konnakkad" width="271" height="314" loading="lazy">
   <div>
     <p>Homemade cakes and gifts, Konnakkad.</p>
-    <p><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">Instagram</a> <a href="#order">Order</a></p>
+    <p><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">@cake_box_by_shajna on Instagram</a></p>
   </div>
-  <details>
-    <summary>Photo credits</summary>
-    <p>The kitchen clips are Cake Box’s own work. The other pictures are styled stock from Pexels:
-      <a href="https://www.pexels.com/video/a-person-pouring-chocolate-syrup-on-the-ice-cream-cake-5318759/">Roman Odintsov</a>,
-      <a href="https://www.pexels.com/video/tying-a-pink-ribbon-lace-on-a-wrapped-gift-3927379/">cottonbro studio</a>,
-      <a href="https://www.pexels.com/video/cake-designer-piping-icing-on-a-cake-4056710/">Amin Sani</a>,
-      <a href="https://www.pexels.com/video/birthday-cake-with-candles-homemade-19875346/">Sketch Benjamin</a>, and photos
-      <a href="https://www.pexels.com/photo/delicious-red-velvet-cake-with-cream-filling-31221182/">31221182</a>,
-      <a href="https://www.pexels.com/photo/chocolate-cake-on-white-cake-stand-9410229/">9410229</a>,
-      <a href="https://www.pexels.com/photo/artisan-cake-with-fresh-berries-and-flowers-29851866/">29851866</a>,
-      <a href="https://www.pexels.com/photo/white-cake-in-close-up-photography-10891145/">10891145</a>.</p>
-  </details>
+  <nav aria-label="Footer">
+    <a href="index.html" data-c="#14305e" aria-current="page">Home</a>
+    <a href="cakes.html" data-c="#bf1230">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="order.html" data-c="#14305e">Order</a>
+  </nav>
+  <p class="credit">Clips marked Live are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
 </footer>
 <script src="js/main.js"></script>
 </body>

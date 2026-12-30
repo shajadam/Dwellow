@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order | Cake Box Konnakkad</title>
+<meta name="claude:search" content="Order page of the Cake Box Konnakkad site. Type a message and see it piped on a cake or written on a gift tag, pick an icing colour, flavour and date, then copy the order into an Instagram chat.">
+<meta name="description" content="Write the message for your cake or gift tag, see it straight away and send the order to Cake Box on Instagram.">
+<meta name="theme-color" content="#14305e">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>/* the icing that covered the last page runs off this one */
+try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeItem('cakebox-drip');document.documentElement.classList.add('arrive');document.documentElement.style.setProperty('--curtain',c)}}catch{}</script>
+</head>
+<body class="p-order">
+<a class="skip" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt="" width="271" height="314"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html" data-c="#14305e" aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"></a>
+  <nav aria-label="Main">
+    <a href="index.html" data-c="#14305e">Home</a>
+    <a href="cakes.html" data-c="#bf1230">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+  </nav>
+  <a class="btn small" href="order.html" data-c="#14305e" aria-current="page">Order</a>
+  <button class="btn small menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="index.html" data-c="#14305e">Home</a>
+    <a href="cakes.html" data-c="#bf1230">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="order.html" data-c="#14305e" aria-current="page">Order</a>
+  </nav>
+</div>
+
+<main id="main">
+<section class="order" id="order">
+  <div class="plate">
+    <svg class="on-cake" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A white cake with your message piped on the side">
+      <defs>
+        <path id="l1" d="M0 0"/><path id="l2" d="M0 0"/>
+        <filter id="ice" x="-5%" y="-20%" width="110%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#5a0d1c" flood-opacity=".35"/></filter>
+      </defs>
+      <image href="img/blank-cake.webp" x="-187" y="0" width="1778" height="1000" preserveAspectRatio="xMidYMid slice"/>
+      <g class="icing" filter="url(#ice)">
+        <text><textPath href="#l1" startOffset="50%"></textPath></text>
+        <text><textPath href="#l2" startOffset="50%"></textPath></text>
+      </g>
+    </svg>
+    <svg class="on-tag" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A gift tag with your message written on it">
+      <image href="img/tag.webp" width="1000" height="1000"/>
+      <g class="ink" transform="translate(540 690) rotate(-12)"></g>
+    </svg>
+  </div>
+  <form id="orderForm" autocomplete="off">
+    <h1 id="orderTitle">Write on your cake</h1>
+    <label for="msg" id="msgLabel">Message on the cake</label>
+    <input id="msg" name="msg" maxlength="28" value="Happy Birthday Amma">
+    <fieldset class="cake-only"><legend>Icing colour</legend><div class="chips" id="icings"></div></fieldset>
+    <fieldset>
+      <legend>What would you like?</legend>
+      <div class="chips" id="kinds"></div>
+    </fieldset>
+    <div class="two">
+      <div class="cake-only"><label for="flavour">Flavour</label>
+        <select id="flavour"><option>Red velvet</option><option>Chocolate</option><option>Vanilla</option><option>Plum cake</option><option>My own idea</option><option>Not sure yet</option></select></div>
+      <div><label for="date">Needed on</label><input id="date" type="date"></div>
+    </div>
+    <label for="note">Anything else</label>
+    <textarea id="note" rows="2" placeholder="Size, theme, colours, delivery place"></textarea>
+    <div class="send">
+      <p id="preview" aria-live="polite"></p>
+      <a class="btn yellow" id="send" href="https://ig.me/m/cake_box_by_shajna" target="_blank" rel="noopener">Copy and open Instagram</a>
+      <p id="sent" class="hint" role="status">We copy your order. Paste it into the chat and send.</p>
+    </div>
+  </form>
+</section>
+<section class="next">
+  <h2>What happens next</h2>
+  <ol><li><b>You paste and send</b>Your order is already copied, so just paste it into the Instagram chat.</li><li><b>We talk it through</b>Size, design, price and date, all settled in the chat.</li><li><b>We start baking</b>Once it’s agreed, it goes into the kitchen.</li></ol>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="Cake Box Konnakkad" width="271" height="314" loading="lazy">
+  <div>
+    <p>Homemade cakes and gifts, Konnakkad.</p>
+    <p><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">@cake_box_by_shajna on Instagram</a></p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="index.html" data-c="#14305e">Home</a>
+    <a href="cakes.html" data-c="#bf1230">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="order.html" data-c="#14305e" aria-current="page">Order</a>
+  </nav>
+  <p class="credit">Clips marked Live are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

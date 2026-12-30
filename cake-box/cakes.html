@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cakes | Cake Box Konnakkad</title>
+<meta name="claude:search" content="Cakes page of the Cake Box Konnakkad bakery site. Each flavour drips down the screen like icing over the last, followed by birthday, wedding and little ones cakes and a plum cake. Every section links to the order page.">
+<meta name="description" content="Red velvet, chocolate, vanilla and plum cakes, and cakes made to your own idea, from Cake Box, Konnakkad.">
+<meta name="theme-color" content="#14305e">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>/* the icing that covered the last page runs off this one */
+try{const c=sessionStorage.getItem('cakebox-drip');if(c){sessionStorage.removeItem('cakebox-drip');document.documentElement.classList.add('arrive');document.documentElement.style.setProperty('--curtain',c)}}catch{}</script>
+</head>
+<body class="p-cakes">
+<a class="skip" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"><img src="img/logo.webp" alt="" width="271" height="314"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html" data-c="#14305e" aria-label="Cake Box Konnakkad, home"><img src="img/logo.webp" alt="" width="271" height="314"></a>
+  <nav aria-label="Main">
+    <a href="index.html" data-c="#14305e">Home</a>
+    <a href="cakes.html" data-c="#bf1230" aria-current="page">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+  </nav>
+  <a class="btn small" href="order.html" data-c="#14305e">Order</a>
+  <button class="btn small menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="index.html" data-c="#14305e">Home</a>
+    <a href="cakes.html" data-c="#bf1230" aria-current="page">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="order.html" data-c="#14305e">Order</a>
+  </nav>
+</div>
+
+<main id="main">
+<section class="head pink">
+  <h1>Cakes</h1>
+  <img class="cut" src="img/yours.webp" alt="Tall piped cream cake with sprinkles" width="1000" height="1033">
+  <div class="intro"><p>Baked at home, one order at a time. Pick a flavour, or start from the occasion.</p>
+  <p class="jump"><a class="btn navy" href="#flavours">Flavours</a><a class="btn navy" href="#occasions">Occasions</a><a class="btn navy" href="#plum">Plum cake</a></p></div>
+</section>
+
+<section class="flood" id="flavours" aria-labelledby="fl"><h2 class="sr" id="fl">Flavours</h2>
+  <div class="stage">
+    <article class="pane velvet" data-flavour="Red velvet">
+      <div class="inner">
+        <h3 class="word">Velvet</h3>
+        <div class="cake"><img src="img/velvet.webp" alt="Red velvet sponge layered with cream" width="1090" height="684"></div>
+        <div class="say"><p>Red velvet sponge with a thick layer of cream through the middle.</p><a class="btn" href="order.html" data-c="#14305e" data-pick="Red velvet">Order red velvet</a></div>
+      </div>
+    </article>
+    <article class="pane cocoa" data-flavour="Chocolate">
+      <div class="inner">
+        <h3 class="word">Cocoa</h3>
+        <div class="cake"><img src="img/cocoa.webp" alt="Chocolate cake with a glossy drip on a pink stand" width="1000" height="1371"><img class="slice" src="img/cocoa-slice.webp" alt="" width="1000" height="1371"></div>
+        <div class="say"><p>Dark chocolate sponge, glossy on the outside and soft all the way in.</p><a class="btn" href="order.html" data-c="#14305e" data-pick="Chocolate">Order chocolate</a></div>
+      </div>
+    </article>
+    <article class="pane berry" data-flavour="Vanilla">
+      <div class="inner">
+        <h3 class="word">Vanilla</h3>
+        <div class="cake"><img src="img/berry.webp" alt="White cream cake crowned with strawberries and flowers" width="1000" height="1270"></div>
+        <div class="say"><p>Light vanilla sponge under smooth white cream, ready to be dressed up.</p><a class="btn" href="order.html" data-c="#14305e" data-pick="Vanilla">Order vanilla</a></div>
+      </div>
+    </article>
+    <article class="pane yours" data-flavour="Your own idea">
+      <div class="inner">
+        <h3 class="word">Yours</h3>
+        <div class="cake"><img src="img/yours.webp" alt="Tall piped cream cake with sprinkles" width="1000" height="1033"></div>
+        <div class="say"><p>Footballs, butterflies, a bride-to-be. Send a picture and we’ll talk it through.</p><a class="btn" href="order.html" data-c="#14305e" data-pick="My own idea">Order your own idea</a></div>
+      </div>
+    </article>
+    <div class="dots" role="group" aria-label="Jump to a flavour"></div>
+  </div>
+</section>
+
+<section class="occasions" id="occasions">
+  <h2>Who is it for?</h2>
+  <article class="occ o1"><div class="card"><img src="img/day-birthday.webp" alt="Birthday cake covered in bright strokes of cream" loading="lazy"><div><h3>The birthday person</h3><p>Their name on the side, their favourite colours all over it, and candles on top.</p><a class="btn" href="order.html" data-c="#14305e" data-kind="Birthday cake">Plan this cake</a></div></div></article>
+  <article class="occ o2"><div class="card"><img src="img/day-wedding.webp" alt="Two-tier white wedding cake with fresh flowers" loading="lazy"><div><h3>The two of them</h3><p>Weddings, engagements and bride-to-be evenings, with flowers, names and the date.</p><a class="btn" href="order.html" data-c="#14305e" data-kind="Wedding or engagement">Plan this cake</a></div></div></article>
+  <article class="occ o3"><div class="card"><img src="img/day-little.webp" alt="Pastel cream swirls with three lit candles" loading="lazy"><div><h3>The little one</h3><p>Soft colours, big swirls and whatever they’re mad about this month.</p><a class="btn" href="order.html" data-c="#14305e" data-kind="Birthday cake">Plan this cake</a></div></div></article>
+</section>
+
+<section class="plum" id="plum">
+  <img src="img/own-plum.webp" alt="Cake Box plum cake topped with almonds and cherries" loading="lazy" width="720" height="864">
+  <div><h2>Plum cake, loaded</h2><p>Rich, fruity and homemade, packed with dry fruits and nuts and finished with almonds and cherries.</p><a class="btn yellow" href="order.html" data-c="#14305e" data-pick="Plum cake" data-kind="Christmas cake">Order a plum cake</a></div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="Cake Box Konnakkad" width="271" height="314" loading="lazy">
+  <div>
+    <p>Homemade cakes and gifts, Konnakkad.</p>
+    <p><a href="https://www.instagram.com/cake_box_by_shajna/" target="_blank" rel="noopener">@cake_box_by_shajna on Instagram</a></p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="index.html" data-c="#14305e">Home</a>
+    <a href="cakes.html" data-c="#bf1230" aria-current="page">Cakes</a>
+    <a href="gifts.html" data-c="#f8c02c">Gifts</a>
+    <a href="kitchen.html" data-c="#f4a9bc">Kitchen</a>
+    <a href="order.html" data-c="#14305e">Order</a>
+  </nav>
+  <p class="credit">Clips marked Live are Cake Box’s own work. Other pictures are styled stock. <a href="credits.html">Photo credits</a></p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
